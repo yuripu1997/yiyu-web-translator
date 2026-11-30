@@ -1,159 +1,83 @@
 <div align="center">
 
-<img src="assets/brand/mark.png" width="96" alt="译屿 YIYU" />
+<img src="assets/brand/icon-512.png" width="80" alt="" />
 
-# 译屿 · YIYU
+# 译语
 
-**让每一页，都说你的语言。**
-
-一个安静、克制、为长时间阅读设计的网页双语翻译扩展。
-
-[![Version](https://img.shields.io/badge/version-0.1.2-0f4c45?style=flat-square)](https://github.com/GOBUT/yiyu-web-translator/releases)
-[![Manifest V3](https://img.shields.io/badge/Chrome%20%2F%20Edge-MV3-0f4c45?style=flat-square)]()
-[![Firefox](https://img.shields.io/badge/Firefox-experimental-bf452c?style=flat-square)]()
-[![Tests](https://img.shields.io/badge/tests-74%20passed-2f6b52?style=flat-square)]()
-[![License](https://img.shields.io/badge/license-MIT-17231e?style=flat-square)](LICENSE)
+网页双语对照翻译。译文就排在原文下面，网页原有的排版、链接和代码保持不动。
 
 [English](README.en.md) · **简体中文**
 
 </div>
 
-<p align="center">
-  <img src="assets/brand/hero.webp" width="860" alt="译屿纸张与丝带视觉" />
-</p>
+## 特点
 
-<p align="center">
-  <a href="https://github.com/GOBUT/yiyu-web-translator/releases"><strong>下载最新版本</strong></a>
-  ·
-  <a href="https://github.com/GOBUT/yiyu-web-translator/issues">反馈问题</a>
-  ·
-  <a href="docs/test-report.md">测试报告</a>
-</p>
+- **装好就能用**：内置 Google 翻译和微软翻译，不用注册，也不用填 Key。
+- **先翻译眼前的内容**：可视区内的段落先翻，往下滚动时接着翻后面的。长页面不用等整页翻完。
+- **保留段内格式**：链接、加粗、行内代码在译文里照样保留，译文里的链接也能点。
+- **跳过不该翻的部分**：代码块、公式、标了 `translate="no"` 的内容、只给读屏软件看的文字，都不翻译。已经是目标语言的段落也会跳过。
+- **适应动态页面**：React、Vue 这类页面重新渲染，或者滚动加载出新内容，译文会自动补上，不会重复请求。
+- **失败自动处理**：遇到限流会自动退避重试。当前服务不可用时，自动切换到下一个服务。个别段落实在翻不了，就在那一段旁边显示「重试」。
+- **其他功能**：划词翻译、悬停翻译（按住修饰键）、输入框翻译（连按三次空格）、右键菜单、快捷键、7 种译文样式、站点规则、深色模式。
 
----
+## 翻译服务
 
-## 为什么是译屿
-
-网页翻译最难的从来不是“把英文换成中文”，而是**知道哪里该翻、哪里不该翻，以及译文放进去以后网页仍然好看**。
-
-译屿的做法：
-
-- **正文优先**：识别 `article` / `main` / 正文容器，不把导航、广告和控件当成文章。
-- **保留原网页气质**：译文使用更轻的分隔线和更舒服的行距，不把网页变成一篇文章的堆叠。
-- **菜单与卡片双语**：菜单原文一行、译文一行；卡片模块保留原文卡片，并在下方生成样式相同的译文副本。
-- **不把 CSS 当正文**：隐藏的 `style` / `script` / tooltip 文本不会进入翻译队列。
-- **密钥在本机**：所有 API Key 只保存在 `chrome.storage.local`，不经过译屿的服务器。
-
-## 功能
-
-| | 能力 | 说明 |
+| 服务 | 配置 | 说明 |
 |---|---|---|
-| 🪶 | 网页双语对照 | 原文在上，译文在下；也可切换为仅译文 |
-| 🧭 | 智能正文识别 | `article` / `main` 优先，跳过导航、页脚、按钮、表单、代码和隐藏元素 |
-| 🧩 | 菜单/卡片双语 | 菜单逐项原文+译文；卡片模块生成同款式译文副本 |
-| 🔌 | 多服务商 | 阿里云、腾讯云、DeepL、Azure、MyMemory、LibreTranslate |
-| 🧠 | 任意 OpenAI 兼容大模型 | 自己填 Base URL、API Key、模型名，参数有默认值 |
-| 🔎 | 获取模型 | 一键请求 `GET /models`，从模型列表中选择或手填 |
-| 🔁 | 多连接与自动回退 | 每个服务商可保存多个连接，当前连接失败自动切换 |
-| 🖱️ | 多种交互 | 悬停翻译、划词翻译、输入框翻译、右键菜单、快捷键 |
-| 💾 | 本地缓存 | 按连接隔离，减少重复请求和费用 |
-| 🔔 | 更新提示 | 从 GitHub Releases 检查新版本，在弹窗/设置页提示 |
+| Google 翻译 | 无需配置 | 默认服务，速度最快 |
+| 微软翻译 | 无需配置 | Google 不可用时的备选 |
+| 阿里云机器翻译 | AccessKey | 每月 100 万字符免费额度 |
+| 腾讯云机器翻译 | SecretId / SecretKey | 每月 500 万字符免费额度 |
+| DeepL | API Key | Free 版每月 50 万字符 |
+| Azure Translator | Key | 每月 200 万字符免费额度 |
+| 大模型 | 接口地址、API Key、模型 | 兼容 OpenAI 接口的服务都能用，比如 DeepSeek、通义千问、Kimi、智谱、硅基流动，或本机的 Ollama |
 
-## 截图
+> 两个免费服务调用的是 Google 和微软网页版翻译用的公开接口，不是官方提供的 API，用量很大时可能被限流。对稳定性要求高的话，建议再配置一个付费服务作为备用。
 
-<p align="center">
-  <img src="docs/options.png" width="900" alt="译屿设置页" />
-</p>
+## 快捷键
 
-<p align="center">
-  <img src="docs/popup.png" width="380" alt="译屿弹窗" />
-</p>
+| 操作 | 快捷键 |
+|---|---|
+| 翻译此页 / 显示原文 | `Alt` + `A` |
+| 切换双语对照 / 仅译文 | `Alt` + `S` |
+| 悬停翻译段落 | 鼠标停在段落上，按一下 `Shift`（修饰键可在设置里改） |
+| 翻译输入框 | 在输入框里连按三次空格；在开头写 `/ja`、`/en` 等可以指定目标语言 |
 
 ## 安装
 
-### Chrome / Edge / Brave（Chromium）
+1. 到 [Releases](https://github.com/GOBUT/yiyu-web-translator/releases) 下载 `yiyu-chromium-vX.Y.Z.zip`，解压。
+2. 打开 `chrome://extensions`（Edge 是 `edge://extensions`），在右上角打开「开发者模式」。
+3. 点「加载已解压的扩展程序」，选择刚才解压出来的目录。
 
-1. 打开 [Releases](https://github.com/GOBUT/yiyu-web-translator/releases)，下载 `yiyu-chromium-v0.1.2.zip`。
-2. 解压到一个固定目录。
-3. Chrome 打开 `chrome://extensions`；Edge 打开 `edge://extensions`。
-4. 打开右上角「开发者模式」。
-5. 点击「加载已解压的扩展程序」，选择解压后的目录。
-6. 把「译屿」固定到工具栏。
+从 0.1.x 升级时，原来的阿里云、腾讯云、DeepL、Azure 和大模型连接都会自动迁移过来。MyMemory 和 LibreTranslate 已经移除。
 
-> Chromium 版本已在 Chrome 157 上测试；Edge、Brave 等其他 Chromium 浏览器使用同一构建，**尚未逐一测试**。
-
-### Firefox
-
-1. 打开 [Releases](https://github.com/GOBUT/yiyu-web-translator/releases)，下载 `yiyu-firefox-v0.1.2.zip`。
-2. 解压。
-3. Firefox 打开 `about:debugging#/runtime/this-firefox`。
-4. 点击「临时载入附加组件」，选择解压目录里的 `manifest.json`。
-
-> **Firefox 版本尚未测试**。它使用 Manifest V3 构建，仅作为实验性版本提供；如果遇到问题，请在 [Issues](https://github.com/GOBUT/yiyu-web-translator/issues) 反馈。
-
-## 第一次配置
-
-默认翻译服务为**阿里云机器翻译**。阿里云机器翻译每月提供 **100 万字符免费额度**（每月 1 日重置，具体以阿里云控制台为准）；打开扩展设置页，选择服务商并填入密钥即可；不需要使用阿里云时，也可以在「连接配置」里新建其他连接。
-
-### 大模型
-
-选择「大模型」后，填写：
-
-- `Base URL`：例如 `https://api.openai.com/v1`
-- `API Key`
-- 点击「获取模型」，从 `GET {Base URL}/models` 读取模型列表
-- 选择或手填模型名
-
-译屿**不内置任何厂商预设或免费额度承诺**。接口兼容 OpenAI 的 `/chat/completions` 即可。
-
-## 更新
-
-译屿从仓库的 GitHub Releases 检查更新：
-
-- 打开弹窗或点击设置页「检查更新」会请求 GitHub Releases API
-- 有更新时，弹窗显示「发现新版本」，并提供「一键升级」按钮，直接从 GitHub Release 下载对应浏览器安装包
-- 下载完成后解压覆盖旧目录，再到扩展页点击「重新加载」
-- Chromium 用户下载新的 `yiyu-chromium-vX.Y.Z.zip`，解压覆盖旧目录后，在 `chrome://extensions` 点击「重新加载」
-- Firefox 用户重新临时载入新的 `yiyu-firefox-vX.Y.Z.zip`
-
-> Chrome Web Store 的自动更新由商店负责；通过本仓库 Release 手动安装的版本，使用内置提示与手动更新。
-
-## 构建
+## 开发
 
 ```bash
 npm install
-npm run build          # 生成 dist/
-npm test               # 运行测试
-npm run build:browsers # 生成 release/ 下的 Chromium / Firefox 构建
+npm run build              # 构建到 dist/
+npm run dev                # 监听文件变化，自动重新构建
+npm test                   # 单元测试（vitest + jsdom）
+npm run test:e2e           # 在真实网站上测试，需要 Chrome for Testing
+npm run test:interactions  # 测试划词、悬停、输入框、悬浮球等交互
+npm run package            # 打包 Chromium / Firefox 版本
 ```
 
-需要 Node.js 20+、`zip` 和 Chrome（用于可选 CRX 打包）。
-
-## 项目结构
+真实网站测试用的是 Playwright 自带的 Chromium，也可以用 `CHROME_BIN` 指定浏览器路径。要测阿里云的话，在项目根目录的 `.env` 里写上 `ALIBABA_AK_ID` 和 `ALIBABA_AK_SECRET`（这个文件不会提交到仓库），然后运行 `node scripts/e2e-sites.mjs --engines alibaba`。
 
 ```
 src/
-  background/          Service Worker、右键菜单、快捷键、消息路由
-  content/             正文识别、UI 文本双语、渲染
-  options/             设置页
-  popup/               扩展弹窗
-  shared/              翻译服务、provider、缓存、更新检查
-assets/brand/          品牌图标与首图
-docs/                  截图、测试报告、发布说明
-scripts/               构建与多浏览器打包
+  background/   后台：翻译调度（批量、并发、重试、回退）、缓存、各翻译引擎
+  content/      页面：段落识别、译文渲染、动态内容跟踪、页面里的浮层界面
+  popup/        工具栏弹窗（Preact）
+  options/      设置页（Preact）
+  shared/       设置结构与迁移、语言表、标记格式
 ```
 
 ## 隐私
 
-- API Key 只保存在浏览器本地 `chrome.storage.local`
-- 译屿没有自建中转服务器
-- 网页文本只会发送到你选择的翻译服务
-- 更新检查只会请求 GitHub Releases 的公开信息
+译语没有自己的服务器。网页上的文字只会发给你选择的翻译服务。密钥只保存在本机浏览器里（`chrome.storage.local`），译文缓存在 IndexedDB。
 
 ## License
 
-[MIT](LICENSE) © 2026 YIYU contributors
-
----
-
-<p align="center"><sub>为长时间阅读而设计 · Crafted with paper, ink and a little coral thread.</sub></p>
+[MIT](LICENSE)

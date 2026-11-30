@@ -2,11 +2,14 @@ node_modules/
 dist/
 dist-firefox/
 release/
+test-results/
 *.zip
 *.crx
 *.xpi
+*.pem
 .DS_Store
 npm-debug.log*
-scripts/__pycache__/
 .npm-cache/
-qingyi-web-translator/
+scripts/__pycache__/
+.env
+.env.*

@@ -6,66 +6,63 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
+const watch = process.argv.includes("--watch");
 
 await rm(dist, { recursive: true, force: true });
 await mkdir(dist, { recursive: true });
 
-const common = {
-  bundle: true,
-  sourcemap: false,
-  target: ["chrome110"],
-  logLevel: "info",
-  legalComments: "none",
+const entries = {
+  // 文件名与 0.1.x 的 background.js 不同：Chrome 按脚本地址缓存 Service Worker，
+  // 原地覆盖升级时同名文件可能继续执行缓存的旧代码
+  sw: "src/background/service-worker.js",
+  content: "src/content/index.js",
+  popup: "src/popup/main.jsx",
+  options: "src/options/main.jsx",
 };
 
-await Promise.all([
-  build({
-    ...common,
-    entryPoints: [path.join(root, "src/background/service-worker.js")],
-    outfile: path.join(dist, "background.js"),
-    format: "iife",
-  }),
-  build({
-    ...common,
-    entryPoints: [path.join(root, "src/content/index.js")],
-    outfile: path.join(dist, "content.js"),
-    format: "iife",
-  }),
-  build({
-    ...common,
-    entryPoints: [path.join(root, "src/popup/popup.js")],
-    outfile: path.join(dist, "popup.js"),
-    format: "iife",
-  }),
-  build({
-    ...common,
-    entryPoints: [path.join(root, "src/options/options.js")],
-    outfile: path.join(dist, "options.js"),
-    format: "iife",
-  }),
-]);
+const options = {
+  entryPoints: Object.fromEntries(Object.entries(entries)
+    .filter(([, file]) => existsSync(path.join(root, file)))
+    .map(([name, file]) => [name, path.join(root, file)])),
+  outdir: dist,
+  bundle: true,
+  format: "iife",
+  target: ["chrome116"],
+  jsx: "automatic",
+  jsxImportSource: "preact",
+  legalComments: "none",
+  minify: !watch,
+  sourcemap: watch ? "inline" : false,
+  logLevel: "info",
+  loader: { ".svg": "text" },
+};
 
 const staticFiles = [
   ["manifest.json", "manifest.json"],
   ["src/popup/popup.html", "popup.html"],
   ["src/options/options.html", "options.html"],
-  ["src/content/content.css", "content.css"],
+  ["src/ui/base.css", "base.css"],
   ["src/popup/popup.css", "popup.css"],
   ["src/options/options.css", "options.css"],
 ];
 
-for (const [from, to] of staticFiles) {
-  await cp(path.join(root, from), path.join(dist, to));
+async function copyStatic() {
+  for (const [from, to] of staticFiles) {
+    if (existsSync(path.join(root, from))) await cp(path.join(root, from), path.join(dist, to));
+  }
+  for (const dir of ["icons", "_locales"]) {
+    if (existsSync(path.join(root, dir))) await cp(path.join(root, dir), path.join(dist, dir), { recursive: true });
+  }
 }
 
-if (existsSync(path.join(root, "assets/brand"))) {
-  await cp(path.join(root, "assets/brand"), path.join(dist, "assets/brand"), { recursive: true });
+if (watch) {
+  const { context } = await import("esbuild");
+  const ctx = await context(options);
+  await copyStatic();
+  await ctx.watch();
+  console.log("Watching…");
+} else {
+  await build(options);
+  await copyStatic();
+  console.log(`\nBuild complete: ${dist}`);
 }
-if (existsSync(path.join(root, "icons"))) {
-  await cp(path.join(root, "icons"), path.join(dist, "icons"), { recursive: true });
-}
-if (existsSync(path.join(root, "_locales"))) {
-  await cp(path.join(root, "_locales"), path.join(dist, "_locales"), { recursive: true });
-}
-
-console.log(`\nBuild complete: ${dist}`);

@@ -1,49 +1,29 @@
 {
   "manifest_version": 3,
-  "name": "译屿 - 网页翻译",
-  "short_name": "译屿",
-  "version": "0.1.2",
-  "description": "译屿 —— 支持阿里云、腾讯云、DeepL、Azure、MyMemory、LibreTranslate 和 OpenAI 兼容大模型的网页双语翻译扩展。",
+  "name": "__MSG_extensionName__",
+  "short_name": "__MSG_extensionShortName__",
+  "description": "__MSG_extensionDescription__",
+  "version": "0.3.0",
   "default_locale": "zh_CN",
+  "minimum_chrome_version": "116",
   "permissions": [
     "storage",
     "contextMenus",
     "activeTab",
-    "tabs",
     "scripting",
-    "downloads"
+    "webNavigation",
+    "proxy"
   ],
   "host_permissions": [
-    "https://tmt.tencentcloudapi.com/*",
-    "https://open.bigmodel.cn/*",
-    "https://api.siliconflow.cn/*",
-    "https://dashscope.aliyuncs.com/*",
-    "https://qianfan.baidubce.com/*",
-    "https://ark.cn-beijing.volces.com/*",
-    "https://api.deepseek.com/*",
-    "https://api.moonshot.cn/*",
-    "https://api.minimax.chat/*",
-    "https://tokenhub-intl.tencentcloudmaas.com/*",
-    "http://localhost/*",
-    "http://127.0.0.1/*",
-    "https://api.openai.com/*",
-    "https://api.qnaigc.com/*",
-    "https://api-free.deepl.com/*",
-    "https://api.deepl.com/*",
-    "https://api.cognitive.microsofttranslator.com/*",
-    "https://api.mymemory.translated.net/*",
-    "https://mt.cn-hangzhou.aliyuncs.com/*",
-    "https://mt.aliyuncs.com/*",
-    "https://libretranslate.com/*",
-    "https://libretranslate.de/*",
-    "https://api.github.com/*"
+    "http://*/*",
+    "https://*/*"
   ],
   "background": {
-    "service_worker": "background.js"
+    "service_worker": "sw.js"
   },
   "action": {
     "default_popup": "popup.html",
-    "default_title": "译屿 - 网页翻译",
+    "default_title": "__MSG_actionTitle__",
     "default_icon": {
       "16": "icons/icon16.png",
       "32": "icons/icon32.png",
@@ -55,16 +35,16 @@
   "content_scripts": [
     {
       "matches": [
-        "<all_urls>"
+        "http://*/*",
+        "https://*/*",
+        "file:///*"
       ],
       "js": [
         "content.js"
       ],
-      "css": [
-        "content.css"
-      ],
       "run_at": "document_idle",
-      "all_frames": false
+      "all_frames": true,
+      "match_about_blank": true
     }
   ],
   "commands": {
@@ -72,13 +52,13 @@
       "suggested_key": {
         "default": "Alt+A"
       },
-      "description": "翻译 / 恢复当前网页"
+      "description": "__MSG_commandToggle__"
     },
-    "translate-whole-page": {
+    "toggle-mode": {
       "suggested_key": {
-        "default": "Alt+W"
+        "default": "Alt+S"
       },
-      "description": "翻译整个页面（包括非正文区域）"
+      "description": "__MSG_commandMode__"
     }
   },
   "icons": {
@@ -86,9 +66,5 @@
     "32": "icons/icon32.png",
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
-  },
-  "optional_host_permissions": [
-    "http://*/*",
-    "https://*/*"
-  ]
+  }
 }

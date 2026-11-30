@@ -1,0 +1,20 @@
+// 本地调试：翻译一个页面并截取局部区域。node scripts/shot.mjs <url> <name> [x,y,w,h] [engine] [scrollY]
+import { chromium } from "playwright-core";
+import { mkdtemp, mkdir } from "node:fs/promises"; import { tmpdir, homedir } from "node:os"; import { join } from "node:path";
+const exe = join(homedir(), "Library/Caches/ms-playwright/chromium-1228/chrome-mac-x64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing");
+const dist = join(process.cwd(), "dist");
+const [url, name, clip = "0,0,1280,800", engine = "google", scrollY = "0", mode = "bilingual", theme = "none"] = process.argv.slice(2);
+const [x, y, width, height] = clip.split(",").map(Number);
+await mkdir("test-results/shots", { recursive: true });
+const ctx = await chromium.launchPersistentContext(await mkdtemp(join(tmpdir(), "yy-")), { executablePath: exe, headless: false, ignoreDefaultArgs: ["--disable-extensions", "--headless"], args: ["--headless=new", `--disable-extensions-except=${dist}`, `--load-extension=${dist}`, "--proxy-server=http://127.0.0.1:7890"], viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2, locale: "zh-CN" });
+let [sw] = ctx.serviceWorkers(); if (!sw) sw = await ctx.waitForEvent("serviceworker");
+await new Promise(r => setTimeout(r, 800));
+await sw.evaluate(async (s) => chrome.storage.local.set({ settings: s }), { schemaVersion: 2, activeService: engine, fallback: false, cache: false, displayMode: mode, theme });
+const page = await ctx.newPage();
+await page.goto(url, { waitUntil: "domcontentloaded" }); await page.waitForTimeout(3000);
+await page.evaluate((y) => window.scrollTo(0, y), Number(scrollY)); await page.waitForTimeout(500);
+await page.bringToFront();
+await sw.evaluate(async () => { const [tab] = await chrome.tabs.query({ active: true }); return self.__yyCommand(tab.id, { type: "yy:start" }); });
+await page.waitForTimeout(6000);
+await page.screenshot({ path: `test-results/shots/${name}.png`, clip: { x, y, width, height } });
+await ctx.close();

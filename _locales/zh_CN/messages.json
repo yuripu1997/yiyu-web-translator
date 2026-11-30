@@ -1,10 +1,8 @@
 {
-  "extensionName": {
-    "message": "译屿 - 网页翻译",
-    "description": "扩展名称"
-  },
-  "extensionDescription": {
-    "message": "基于腾讯云机器翻译的免费网页双语翻译扩展。",
-    "description": "扩展描述"
-  }
+  "extensionName": { "message": "译语 - 网页双语翻译" },
+  "extensionShortName": { "message": "译语" },
+  "extensionDescription": { "message": "双语对照翻译网页，保留原文排版。内置 Google、微软免费翻译，也可接入阿里云、腾讯云、DeepL 和大模型。" },
+  "actionTitle": { "message": "译语：翻译此页（Alt+A）" },
+  "commandToggle": { "message": "翻译此页 / 显示原文" },
+  "commandMode": { "message": "切换双语对照 / 仅译文" }
 }

@@ -1,0 +1,8 @@
+{
+  "extensionName": { "message": "Yiyu - Bilingual Web Translator" },
+  "extensionShortName": { "message": "Yiyu" },
+  "extensionDescription": { "message": "Translate web pages side by side with the original text, keeping the layout. Free Google and Microsoft engines built in; Alibaba, Tencent, DeepL and LLMs optional." },
+  "actionTitle": { "message": "Yiyu: translate this page (Alt+A)" },
+  "commandToggle": { "message": "Translate page / show original" },
+  "commandMode": { "message": "Switch bilingual / translation only" }
+}
