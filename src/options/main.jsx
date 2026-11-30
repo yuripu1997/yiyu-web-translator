@@ -377,7 +377,7 @@ function Shortcuts({ settings, update }) {
     <>
       <Row title="翻译此页 / 显示原文"><kbd>Alt</kbd> + <kbd>A</kbd></Row>
       <Row title="切换双语 / 仅译文"><kbd>Alt</kbd> + <kbd>S</kbd></Row>
-      <Row title="修改快捷键" hint="由浏览器统一管理">
+      <Row title="修改快捷键" hint="如果 Alt+A 没反应，说明和其他扩展的快捷键冲突了，在这里改">
         <button type="button" class="btn" onClick={() => chrome.tabs.create({ url: "chrome://extensions/shortcuts" })}>打开快捷键设置</button>
       </Row>
       <h4 class="group">划词与悬停</h4>

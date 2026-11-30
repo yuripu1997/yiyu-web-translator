@@ -49,13 +49,15 @@
   "commands": {
     "toggle-translate": {
       "suggested_key": {
-        "default": "Alt+A"
+        "default": "Alt+A",
+        "mac": "Alt+A"
       },
       "description": "__MSG_commandToggle__"
     },
     "toggle-mode": {
       "suggested_key": {
-        "default": "Alt+S"
+        "default": "Alt+S",
+        "mac": "Alt+S"
       },
       "description": "__MSG_commandMode__"
     }
