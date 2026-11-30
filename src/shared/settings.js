@@ -52,8 +52,6 @@ export const DEFAULT_SETTINGS = {
   inputTarget: "en",
   cache: true,
   debug: false,
-  // 只代理翻译服务的接口（PAC 匹配域名），不影响浏览网页
-  proxy: { enabled: false, address: "" },
 };
 
 const LEGACY_PROVIDER_FIELDS = {
@@ -156,8 +154,6 @@ export function normalizeSettings(raw) {
   settings.neverTranslate = splitDomains(settings.neverTranslate);
   if (!THEMES.includes(settings.theme)) settings.theme = "none";
   if (!settings.services.some((service) => service.id === settings.activeService)) settings.activeService = "google";
-  const proxy = settings.proxy && typeof settings.proxy === "object" ? settings.proxy : {};
-  settings.proxy = { enabled: Boolean(proxy.enabled), address: String(proxy.address || "") };
   return settings;
 }
 

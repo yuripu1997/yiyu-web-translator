@@ -1,6 +1,6 @@
 {
   "name": "yiyu-web-translator",
-  "version": "0.3.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "译语 —— 双语对照网页翻译扩展，内置免费 Google / 微软翻译，可接入阿里云、腾讯云、DeepL、Azure 与大模型",

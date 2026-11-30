@@ -1,10 +1,9 @@
-import { getSettings, getService, migrateStoredSettings, normalizeSettings } from "../shared/settings.js";
+import { getSettings, getService, migrateStoredSettings } from "../shared/settings.js";
 import { MSG, PAGE_STATUS } from "../shared/messages.js";
 import { translate, testService } from "./translator.js";
 import { createCache } from "./cache.js";
 import { listModels } from "./models.js";
 import { recordUsage, getUsage } from "./usage.js";
-import { applyProxy, proxySupported } from "./proxy.js";
 
 const cache = createCache();
 const inflight = new Map();
@@ -127,13 +126,7 @@ chrome.runtime.onStartup.addListener(createMenus);
 createMenus();
 // 未打包扩展原地覆盖文件后，Chrome 不一定触发 onInstalled；后台每次启动都检查一次（已是 v2 时不写入）。
 migrateStoredSettings().catch(() => {});
-// 启动和设置变化时应用代理
-getSettings().then(applyProxy).catch(() => {});
-chrome.storage.onChanged.addListener((changes, area) => {
-  if (area === "local" && changes.settings?.newValue?.proxy) {
-    applyProxy(normalizeSettings(changes.settings.newValue)).catch(() => {});
-  }
-});
+
 
 chrome.contextMenus.onClicked.addListener((info, tab) => {
   if (!tab?.id) return;
@@ -215,20 +208,6 @@ const handlers = {
   },
   async [MSG.GET_USAGE]() {
     return { ok: true, usage: await getUsage() };
-  },
-  async [MSG.TEST_PROXY]() {
-    const settings = await getSettings();
-    const applied = await applyProxy(settings);
-    if (!applied.ok) return { ok: false, error: { code: "PROXY_ERROR", message: applied.error } };
-    if (applied.mode === "off") return { ok: false, error: { code: "PROXY_OFF", message: "代理未开启或地址为空" } };
-    // 走代理真实翻译一句，验证链路
-    const service = settings.services.find((item) => item.id === "google");
-    try {
-      const result = await testService(service, { to: settings.targetLang });
-      return { ok: true, result, hosts: applied.hosts };
-    } catch (error) {
-      return { ok: false, error: { code: String(error.code || "PROXY_FAILED"), message: `经过代理访问失败：${error.message}` } };
-    }
   },
   async [MSG.OPEN_OPTIONS](message) {
     const url = chrome.runtime.getURL(`options.html${message.hash ? `#${message.hash}` : ""}`);

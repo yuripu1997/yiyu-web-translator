@@ -333,44 +333,6 @@ function Services({ settings, update }) {
       <Row title="服务不可用时自动切换" hint="只提示一次，不打断阅读">
         <Toggle label="自动切换" checked={settings.fallback} onChange={(fallback) => update({ fallback })} />
       </Row>
-      <h4 class="group">网络代理</h4>
-      <Proxy settings={settings} update={update} />
-    </>
-  );
-}
-
-// 只代理翻译服务的接口，不影响浏览网页
-function Proxy({ settings, update }) {
-  const proxy = settings.proxy || {};
-  const [test, setTest] = useState(null);
-  const patch = (value) => update({ proxy: { ...proxy, ...value } });
-  const runTest = async () => {
-    setTest({ state: "running" });
-    const response = await send({ type: MSG.TEST_PROXY });
-    if (response?.ok) setTest({ state: "ok", text: `经过代理成功（${response.hosts} 个翻译域名走代理）：${response.result.text} · ${response.result.ms}ms` });
-    else setTest({ state: "error", text: response?.error?.message || "测试失败" });
-  };
-  return (
-    <>
-      <Row title="翻译接口走代理" hint="只代理翻译服务的请求，不影响浏览网页">
-        <Toggle label="启用代理" checked={proxy.enabled} onChange={(enabled) => { patch({ enabled }); setTest(null); }} />
-      </Row>
-      {proxy.enabled && (
-        <>
-          <Row title="代理地址" hint="例如 127.0.0.1:7890、socks5://127.0.0.1:1080">
-            <input
-              class="input mono"
-              value={proxy.address}
-              placeholder="127.0.0.1:7890"
-              spellcheck={false}
-              onInput={(e) => patch({ address: e.currentTarget.value.trim() })}
-            />
-            <button type="button" class="btn" disabled={!proxy.address || test?.state === "running"} onClick={runTest}>{test?.state === "running" ? "测试中…" : "验证"}</button>
-          </Row>
-          {test?.state === "ok" && <div class="hint-line ok">{test.text}</div>}
-          {test?.state === "error" && <div class="hint-line err">{test.text}</div>}
-        </>
-      )}
     </>
   );
 }

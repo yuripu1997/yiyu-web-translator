@@ -13,7 +13,6 @@ export const MSG = {
   CACHE_INFO: "yy:cache-info",
   GET_USAGE: "yy:get-usage",
   VERSION: "yy:version",
-  TEST_PROXY: "yy:test-proxy",
   // background/popup → content
   PING: "yy:ping",
   TOGGLE: "yy:toggle",
