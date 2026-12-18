@@ -6,7 +6,7 @@
 
 网页双语对照翻译。译文就排在原文下面，网页原有的排版、链接和代码保持不动。
 
-[English](README.en.md) · **简体中文** · [LINUX DO](https://linux.do)
+[English](README.en.md) · **简体中文**
 
 </div>
 
@@ -80,6 +80,8 @@ src/
 
 译语没有自己的服务器。网页上的文字只会发给你选择的翻译服务。密钥只保存在本机浏览器里（`chrome.storage.local`），译文缓存在 IndexedDB。
 
-## License
+## 开源协议与社区致谢
 
-[MIT](LICENSE)
+作者：yuripu
+开源协议：[MIT License](LICENSE)
+社区友链：感谢 [LINUX DO](https://linux.do) 社区提供开放、友善的技术交流平台。

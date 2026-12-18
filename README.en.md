@@ -6,7 +6,7 @@
 
 Bilingual web page translation. Each translation sits right below the original text, and the page's own layout, links and code stay intact.
 
-**English** · [简体中文](README.md) · [LINUX DO](https://linux.do)
+**English** · [简体中文](README.md)
 
 </div>
 
@@ -45,6 +45,8 @@ npm run package            # Chromium / Firefox packages
 
 Yiyu has no server of its own. Page text is sent only to the translation service you choose. API keys stay in `chrome.storage.local` on your machine, and cached translations are stored in IndexedDB.
 
-## License
+## License & Community
 
-[MIT](LICENSE)
+Author: yuripu
+License: [MIT License](LICENSE)
+Community: thanks to [LINUX DO](https://linux.do) for an open and friendly tech community.
