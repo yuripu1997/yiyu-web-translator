@@ -1,4 +1,4 @@
-# 译语 0.3.0 测试报告
+# 译语 0.2.0 测试报告
 
 完整版（带截图）：运行 `node scripts/e2e-sites.mjs` 后看 `test-results/e2e/`。
 

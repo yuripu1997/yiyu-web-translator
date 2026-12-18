@@ -6,7 +6,7 @@
 
 网页双语对照翻译。译文就排在原文下面，网页原有的排版、链接和代码保持不动。
 
-[English](README.en.md) · **简体中文**
+[English](README.en.md) · **简体中文** · [LINUX DO](https://linux.do)
 
 </div>
 
@@ -18,7 +18,7 @@
 - **跳过不该翻的部分**：代码块、公式、标了 `translate="no"` 的内容、只给读屏软件看的文字，都不翻译。已经是目标语言的段落也会跳过。
 - **适应动态页面**：React、Vue 这类页面重新渲染，或者滚动加载出新内容，译文会自动补上，不会重复请求。
 - **失败自动处理**：遇到限流会自动退避重试。当前服务不可用时，自动切换到下一个服务。个别段落实在翻不了，就在那一段旁边显示「重试」。
-- **其他功能：划词翻译、悬停翻译（按住修饰键）、输入框翻译（连按三次空格）、右键菜单、快捷键、7 种译文样式、站点规则、深色模式。
+- **其他功能**：划词翻译、悬停翻译（按住修饰键）、输入框翻译（连按三次空格）、右键菜单、快捷键、7 种译文样式、站点规则、深色模式。
 
 ## 翻译服务
 
@@ -47,7 +47,7 @@
 
 ## 安装
 
-1. 到 [Releases](https://github.com/GOBUT/yiyu-web-translator/releases) 下载 `yiyu-chromium-vX.Y.Z.zip`，解压。
+1. 到 [Releases](https://github.com/yuripu1997/yiyu-web-translator/releases) 下载 `yiyu-chromium-vX.Y.Z.zip`，解压。
 2. 打开 `chrome://extensions`（Edge 是 `edge://extensions`），在右上角打开「开发者模式」。
 3. 点「加载已解压的扩展程序」，选择刚才解压出来的目录。
 

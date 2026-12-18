@@ -6,7 +6,7 @@
 
 Bilingual web page translation. Each translation sits right below the original text, and the page's own layout, links and code stay intact.
 
-**English** · [简体中文](README.md)
+**English** · [简体中文](README.md) · [LINUX DO](https://linux.do)
 
 </div>
 
